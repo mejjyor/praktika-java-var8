@@ -35,6 +35,9 @@ public class Main {
                 System.out.printf("%-10s %.4f млн копий%n", entry.getKey(), entry.getValue());
             }
 
+            GameChart.createChart(sales);
+            System.out.println("диаграмма успешно сохранена!");
+
             System.out.println("\nзадание 2");
             System.out.println("лидер продаж в европе за 2000 год:");
 
