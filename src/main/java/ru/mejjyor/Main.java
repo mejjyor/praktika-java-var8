@@ -2,6 +2,7 @@ package ru.mejjyor;
 
 import java.sql.Connection;
 import java.util.List;
+import java.util.Map;
 
 public class Main {
 
@@ -22,6 +23,27 @@ public class Main {
 
             System.out.println("данные успешно сохранены!");
             System.out.println("количество игр в бд: " + repository.countGames());
+
+            GameAnalytics analytics = new GameAnalytics(connection);
+
+            System.out.println("\nзадание 1");
+            System.out.println("средние глобальные продажи по платформам:");
+
+            Map<String, Double> sales = analytics.getAverageSalesByPlatform();
+
+            for (Map.Entry<String, Double> entry : sales.entrySet()) {
+                System.out.printf("%-10s %.4f млн копий%n", entry.getKey(), entry.getValue());
+            }
+
+            System.out.println("\nзадание 2");
+            System.out.println("лидер продаж в европе за 2000 год:");
+
+            analytics.getBestGameInEurope();
+
+            System.out.println("\nзадание 3");
+            System.out.println("лидер продаж спортивных игр в японии за 2000–2006 годы:");
+
+            analytics.getBestSportsGameInJapan();
         }
     }
 }
