@@ -17,7 +17,9 @@ public class Main {
 
         try (Connection connection = Database.connect()) {
             System.out.println("Подключение к базе данных успешно!");
-            System.out.println("База данных: " + connection.getMetaData().getURL());
+            
+            Database.createTables(connection);
+            System.out.println("Таблицы успешно созданы!");
         }
     }
 }
