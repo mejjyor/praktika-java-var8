@@ -1,5 +1,6 @@
 package ru.mejjyor;
 
+import java.sql.Connection;
 import java.util.List;
 
 public class Main {
@@ -14,7 +15,9 @@ public class Main {
         System.out.println("первая игра:");
         System.out.println(games.getFirst());
 
-        System.out.println("последняя игра:");
-        System.out.println(games.getLast());
+        try (Connection connection = Database.connect()) {
+            System.out.println("Подключение к базе данных успешно!");
+            System.out.println("База данных: " + connection.getMetaData().getURL());
+        }
     }
 }
